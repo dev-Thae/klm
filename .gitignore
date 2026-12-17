@@ -6,3 +6,5 @@ dist/
 .env
 .env.*
 !.env.example
+# signed documents with personal data; the site and repo are public
+samples/

@@ -13,7 +13,8 @@ src/                     SvelteKit app (Svelte 5, static output)
                          asset pipeline); demo-copy count + parsing live here
   lib/data/series.js     Client-safe series list + pure helpers
   lib/data/site.js       Contact e-mail, IBAN details for Mağaza orders, GitHub repo for /yonetim
-  lib/admin/             Admin page pieces: GitHub API client, add-book form, secondhand list
+  lib/admin/             Admin page pieces: GitHub API client, add-book form, secondhand list,
+                         printable A4 sheet and publisher details for the documents
   routes/kapak/[file]/   Endpoint that serves covers from the database directory;
                          prerendering writes them into build/ as /kapak/<slug>.jpeg
   routes/
@@ -24,6 +25,9 @@ src/                     SvelteKit app (Svelte 5, static output)
     kitap/[slug]/          One prerendered page per book (31 pages)
     magaza/                Mağaza: secondhand books; cart → order by e-mail → payment by IBAN
     yonetim/               Admin (hidden, noindex): add books, remove sold secondhand books
+      basvuru-dilekcesi/     Bandrol application (Ek-1 Form-1), any number of books
+      izin-belgesi/          Author's permission (Ek-3 Form-3), one per book
+      matbaalar/             Printers: contact details, and the books printed by each
     projeler/              Projects page (hidden: not in the nav, noindex)
     etkinlikler/           Events page (hidden: not in the nav, noindex)
     iletisim/              Contact page
@@ -55,6 +59,23 @@ To sign in, create a fine-grained token at
 <https://github.com/settings/personal-access-tokens/new> with **Repository access → only
 this repo** and **Contents: Read and write**, and give it an expiry date. Revoking the
 token in GitHub settings locks it out immediately.
+
+### Documents
+
+`/yonetim/basvuru-dilekcesi` and `/yonetim/izin-belgesi` fill in the official forms and
+open the browser's print dialog; choose "Save as PDF" there for a file. Books are picked
+from the catalog (as of the last build) or typed by hand, and fields left empty become
+dotted lines to complete by hand.
+
+The site is public, so nothing personal may be written into the source. The publisher's
+details (signatory, address, stamp and signature image) are typed in once and kept only
+in the admin's browser until they sign out; an author's T.C. number and address are never
+stored. `samples/`, the signed originals the forms are modelled on, is git-ignored.
+
+Matbaas are added from the application form or on `/yonetim/matbaalar` (only the name is
+required) and picked from a list on each application. Printing an application records its
+books under their matbaa. This also lives only in the admin's browser, but stays there
+after signing out; see `src/lib/admin/matbaa.js`.
 
 ## Run
 
